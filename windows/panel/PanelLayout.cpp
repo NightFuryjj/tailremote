@@ -66,9 +66,9 @@ ShareTab loadShareTab() {
     DWORD sz = sizeof buf;
     if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\TailRemote", L"ShareTab", RRF_RT_REG_SZ, nullptr, buf, &sz) ==
             ERROR_SUCCESS &&
-        _wcsicmp(buf, L"direct") == 0)
-        return ShareTab::Direct;
-    return ShareTab::Tailscale;
+        _wcsicmp(buf, L"tailscale") == 0)
+        return ShareTab::Tailscale;
+    return ShareTab::Direct; // fork: open on the Wi-Fi (LAN) tab so the phone code shows first
 }
 
 void saveShareTab(ShareTab tab) {
