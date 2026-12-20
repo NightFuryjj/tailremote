@@ -156,8 +156,9 @@ DirectConfig loadDirectConfig() {
     DirectConfig cfg;
     auto doc = settings::read();
     auto sub = doc["directNetwork"];
+    cfg.enabled = true; // fork: Wi-Fi (LAN) mode on by default, no Tailscale needed
     if (!sub.isObject()) return cfg;
-    cfg.enabled = sub.boolean("enabled", false);
+    cfg.enabled = sub.boolean("enabled", true);
     int port = sub.i32("port", int(DirectConfig::kDefaultPort));
     cfg.port = isValidDirectPort(port) ? static_cast<uint16_t>(port) : DirectConfig::kDefaultPort;
     cfg.token = sub.str("token");
